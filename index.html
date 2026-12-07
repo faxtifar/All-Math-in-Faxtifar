@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Faxtifar — математика без лишнего шума. Формулы, объяснения и карта тем." />
+    <title>Faxtifar / Математика без лишнего шума</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header" id="top">
+        <a class="brand" href="#top" aria-label="Faxtifar — на главную">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-type"><strong>Faxtifar</strong><small>mathematics / 01</small></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a class="nav-link is-active" href="#top">Главная <span>01</span></a>
+          <a class="nav-link" href="#topics">Карта тем <span>02</span></a>
+          <button class="nav-link formula-trigger" type="button" data-open-formulas>
+            Формулы и тд. <span>↗</span>
+          </button>
+        </nav>
+
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </header>
+
+      <main>
+        <section class="hero section-grid" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> математика / ясный взгляд</p>
+            <h1 id="hero-title">Разложи задачу <em>по полочкам.</em></h1>
+            <p class="hero-lede">Не коллекция скучных правил, а аккуратная карта, где сложное становится понятным. Возвращайся к нужной формуле в тот момент, когда она действительно нужна.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" type="button" data-open-formulas>Открыть формулы <span>↗</span></button>
+              <a class="button button-quiet" href="#topics">Смотреть карту тем <span>↓</span></a>
+            </div>
+            <div class="hero-note"><span class="note-number">01</span><span>Никакой магии.<br />Только структура.</span></div>
+          </div>
+
+          <div class="hero-visual" aria-label="Визуальная композиция с формулами">
+            <div class="visual-stamp">F / X<br /><small>since 2026</small></div>
+            <div class="equation-card equation-card-main">
+              <span class="equation-index">A01 / базовое тождество</span>
+              <div class="big-equation">(a + b)<sup>2</sup> <b>=</b> a<sup>2</sup> + 2ab + b<sup>2</sup></div>
+              <span class="equation-caption">квадрат суммы</span>
+            </div>
+            <div class="equation-card equation-card-small">
+              <span class="mini-label">если</span>
+              <div class="small-equation">x<sup>2</sup> − 5x + 6 = 0</div>
+              <span class="arrow-result">x = 2, 3 <b>↗</b></span>
+            </div>
+            <div class="visual-annotation annotation-top">01 — <span>сначала<br />смысл</span></div>
+            <div class="visual-annotation annotation-bottom">∴</div>
+            <div class="visual-grid-lines" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <section class="manifesto section-grid" aria-label="О проекте">
+          <div class="manifesto-label"><span>02</span><span>зачем это всё</span></div>
+          <div class="manifesto-copy">
+            <p>Хорошая математика — это не про то, чтобы помнить всё сразу. Это про умение <strong>увидеть связь</strong> и выбрать следующий шаг.</p>
+          </div>
+          <div class="manifesto-side">Формулы собраны<br />в одном месте —<br /><em>без перегруза.</em></div>
+        </section>
+
+        <section class="topics" id="topics" aria-labelledby="topics-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> навигация</p>
+              <h2 id="topics-title">Карта тем</h2>
+            </div>
+            <p class="section-intro">От первого раскрытия скобок до функций и геометрии. Выбирай маршрут, а не случайную страницу.</p>
+          </div>
+
+          <div class="topic-grid">
+            <article class="topic-card topic-card-wide topic-accent">
+              <div class="topic-top"><span>01 / алгебра</span><span class="topic-symbol">∑</span></div>
+              <h3>Выражения<br /><em>и уравнения</em></h3>
+              <p>Скобки, степени, корни, системы и формулы, которые превращают хаос в порядок.</p>
+              <button class="topic-link" type="button" data-open-formulas data-focus="algebra">Открыть раздел <span>↗</span></button>
+            </article>
+            <article class="topic-card topic-card-dark">
+              <div class="topic-top"><span>02 / геометрия</span><span class="topic-symbol">△</span></div>
+              <h3>Фигуры<br /><em>и пространство</em></h3>
+              <p>Площади, объёмы, углы и та самая теорема, которая спасает контрольную.</p>
+              <button class="topic-link" type="button" data-open-formulas data-focus="geometry">Смотреть формулы <span>↗</span></button>
+            </article>
+            <article class="topic-card topic-card-outline">
+              <div class="topic-top"><span>03 / функции</span><span class="topic-symbol">f(x)</span></div>
+              <h3>Графики<br /><em>и изменения</em></h3>
+              <p>Линии, параболы, проценты и язык, на котором говорят данные.</p>
+              <button class="topic-link" type="button" data-open-formulas data-focus="functions">Открыть раздел <span>↗</span></button>
+            </article>
+          </div>
+        </section>
+
+        <section class="quote-section">
+          <div class="quote-mark">“</div>
+          <blockquote>В математике важно<br /><em>не запомнить ответ,</em><br />а понять, почему он такой.</blockquote>
+          <div class="quote-source">Faxtifar / заметка № 04</div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-brand"><span class="footer-dot"></span> Faxtifar / math studio</div>
+        <div>собрано с вниманием к деталям</div>
+        <a href="#top">наверх ↑</a>
+      </footer>
+    </div>
+
+    <div class="formula-overlay" data-formula-overlay aria-hidden="true">
+      <div class="overlay-backdrop" data-close-formulas></div>
+      <aside class="formula-drawer" role="dialog" aria-modal="true" aria-labelledby="formula-title">
+        <div class="drawer-header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> библиотека / 09</p>
+            <h2 id="formula-title">Формулы <em>и тд.</em></h2>
+          </div>
+          <button class="close-drawer" type="button" aria-label="Закрыть формулы" data-close-formulas>×</button>
+        </div>
+        <div class="drawer-toolbar">
+          <label class="search-field">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" placeholder="Найти формулу или тему" data-formula-search />
+          </label>
+          <div class="filter-row" role="list" aria-label="Фильтр формул">
+            <button class="filter-chip is-selected" type="button" data-filter="all">Все</button>
+            <button class="filter-chip" type="button" data-filter="algebra">Алгебра</button>
+            <button class="filter-chip" type="button" data-filter="geometry">Геометрия</button>
+            <button class="filter-chip" type="button" data-filter="functions">Функции</button>
+          </div>
+        </div>
+        <div class="formula-list" data-formula-list>
+          <section class="formula-group" data-category="algebra" data-group-title="Формулы сокращённого умножения">
+            <div class="group-heading"><span>01</span><h3>Формулы сокращённого умножения</h3><span class="group-count">07 формул</span></div>
+            <div class="formula-grid">
+              <article class="formula-item" data-search="квадрат суммы"><span class="formula-label">квадрат суммы</span><div class="formula-expression">(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></div><p>Сумма в квадрате превращается в три слагаемых.</p></article>
+              <article class="formula-item" data-search="квадрат разности"><span class="formula-label">квадрат разности</span><div class="formula-expression">(a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup></div><p>Знак среднего слагаемого повторяет знак между a и b.</p></article>
+              <article class="formula-item" data-search="разность квадратов"><span class="formula-label">разность квадратов</span><div class="formula-expression">a<sup>2</sup> − b<sup>2</sup> = (a − b)(a + b)</div><p>Раскрывай произведение сопряжённых скобок.</p></article>
+              <article class="formula-item" data-search="куб суммы"><span class="formula-label">куб суммы</span><div class="formula-expression">(a + b)<sup>3</sup> = a<sup>3</sup> + 3a<sup>2</sup>b + 3ab<sup>2</sup> + b<sup>3</sup></div><p>Коэффициенты идут по ряду 1—3—3—1.</p></article>
+              <article class="formula-item" data-search="куб разности"><span class="formula-label">куб разности</span><div class="formula-expression">(a − b)<sup>3</sup> = a<sup>3</sup> − 3a<sup>2</sup>b + 3ab<sup>2</sup> − b<sup>3</sup></div><p>Знаки чередуются: плюс, минус, плюс, минус.</p></article>
+              <article class="formula-item" data-search="сумма кубов"><span class="formula-label">сумма кубов</span><div class="formula-expression">a<sup>3</sup> + b<sup>3</sup> = (a + b)(a<sup>2</sup> − ab + b<sup>2</sup>)</div><p>Вторая скобка всегда начинается с квадрата.</p></article>
+              <article class="formula-item" data-search="разность кубов"><span class="formula-label">разность кубов</span><div class="formula-expression">a<sup>3</sup> − b<sup>3</sup> = (a − b)(a<sup>2</sup> + ab + b<sup>2</sup>)</div><p>Запомни пару: знак первой скобки меняется.</p></article>
+            </div>
+          </section>
+
+          <section class="formula-group" data-category="algebra" data-group-title="Уравнения и прогрессии">
+            <div class="group-heading"><span>02</span><h3>Уравнения и прогрессии</h3><span class="group-count">09 формул</span></div>
+            <div class="formula-grid">
+              <article class="formula-item" data-search="линейное уравнение"><span class="formula-label">линейное уравнение</span><div class="formula-expression">ax + b = 0 &nbsp;⇒&nbsp; x = −b/a</div><p>Работает при a ≠ 0.</p></article>
+              <article class="formula-item" data-search="дискриминант квадратное уравнение"><span class="formula-label">дискриминант</span><div class="formula-expression">D = b<sup>2</sup> − 4ac</div><p>D &gt; 0 — два корня, D = 0 — один.</p></article>
+              <article class="formula-item" data-search="корни квадратного уравнения"><span class="formula-label">корни квадратного</span><div class="formula-expression">x<sub>1,2</sub> = (−b ± √D) / 2a</div><p>Не забудь разделить всю числитель на 2a.</p></article>
+              <article class="formula-item" data-search="теорема виета"><span class="formula-label">теорема Виета</span><div class="formula-expression">x<sub>1</sub> + x<sub>2</sub> = −b/a<br />x<sub>1</sub>x<sub>2</sub> = c/a</div><p>Связывает корни с коэффициентами.</p></article>
+              <article class="formula-item" data-search="арифметическая прогрессия"><span class="formula-label">арифметическая прогрессия</span><div class="formula-expression">a<sub>n</sub> = a<sub>1</sub> + (n − 1)d</div><p>d — постоянная разность соседних членов.</p></article>
+              <article class="formula-item" data-search="сумма арифметической прогрессии"><span class="formula-label">сумма прогрессии</span><div class="formula-expression">S<sub>n</sub> = (a<sub>1</sub> + a<sub>n</sub>)n / 2</div><p>Первый плюс последний — и умножить на половину n.</p></article>
+              <article class="formula-item" data-search="геометрическая прогрессия"><span class="formula-label">геометрическая прогрессия</span><div class="formula-expression">b<sub>n</sub> = b<sub>1</sub> · q<sup>n−1</sup></div><p>q — постоянное отношение соседних членов.</p></article>
+              <article class="formula-item" data-search="проценты"><span class="formula-label">процент от числа</span><div class="formula-expression">p% от a = a · p / 100</div><p>Процент — это сотая доля числа.</p></article>
+              <article class="formula-item" data-search="пропорция"><span class="formula-label">пропорция</span><div class="formula-expression">a / b = c / d &nbsp;⇒&nbsp; ad = bc</div><p>Произведение крайних равно произведению средних.</p></article>
+            </div>
+          </section>
+
+          <section class="formula-group" data-category="algebra" data-group-title="Степени и корни">
+            <div class="group-heading"><span>03</span><h3>Степени и корни</h3><span class="group-count">06 формул</span></div>
+            <div class="formula-grid">
+              <article class="formula-item" data-search="умножение степеней"><span class="formula-label">умножение степеней</span><div class="formula-expression">a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup></div><p>Основание то же — складываем показатели.</p></article>
+              <article class="formula-item" data-search="деление степеней"><span class="formula-label">деление степеней</span><div class="formula-expression">a<sup>m</sup> / a<sup>n</sup> = a<sup>m−n</sup></div><p>Основание то же — вычитаем показатели.</p></article>
+              <article class="formula-item" data-search="степень степени"><span class="formula-label">степень степени</span><div class="formula-expression">(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></div><p>Показатели перемножаются.</p></article>
+              <article class="formula-item" data-search="корень произведение"><span class="formula-label">корень произведения</span><div class="formula-expression">√ab = √a · √b</div><p>При a ≥ 0 и b ≥ 0.</p></article>
+              <article class="formula-item" data-search="корень дробь"><span class="formula-label">корень дроби</span><div class="formula-expression">√(a/b) = √a / √b</div><p>Знаменатель не равен нулю.</p></article>
+              <article class="formula-item" data-search="отрицательная степень"><span class="formula-label">отрицательная степень</span><div class="formula-expression">a<sup>−n</sup> = 1 / a<sup>n</sup></div><p>Переносим основание через единицу.</p></article>
+            </div>
+          </section>
+
+          <section class="formula-group" data-category="geometry" data-group-title="Геометрия">
+            <div class="group-heading"><span>04</span><h3>Геометрия</h3><span class="group-count">08 формул</span></div>
+            <div class="formula-grid">
+              <article class="formula-item" data-search="теорема пифагора"><span class="formula-label">теорема Пифагора</span><div class="formula-expression">c<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup></div><p>Только для прямоугольного треугольника.</p></article>
+              <article class="formula-item" data-search="площадь треугольника"><span class="formula-label">площадь треугольника</span><div class="formula-expression">S = ½ah</div><p>a — основание, h — высота.</p></article>
+              <article class="formula-item" data-search="площадь прямоугольника"><span class="formula-label">площадь прямоугольника</span><div class="formula-expression">S = ab</div><p>Две соседние стороны.</p></article>
+              <article class="formula-item" data-search="площадь круга"><span class="formula-label">площадь круга</span><div class="formula-expression">S = πr<sup>2</sup></div><p>r — радиус окружности.</p></article>
+              <article class="formula-item" data-search="длина окружности"><span class="formula-label">длина окружности</span><div class="formula-expression">C = 2πr</div><p>Диаметр d = 2r, значит C = πd.</p></article>
+              <article class="formula-item" data-search="объем цилиндра"><span class="formula-label">объём цилиндра</span><div class="formula-expression">V = πr<sup>2</sup>h</div><p>Площадь основания умножить на высоту.</p></article>
+              <article class="formula-item" data-search="сумма углов треугольника"><span class="formula-label">углы треугольника</span><div class="formula-expression">α + β + γ = 180°</div><p>Сумма внутренних углов.</p></article>
+              <article class="formula-item" data-search="объем куба"><span class="formula-label">объём куба</span><div class="formula-expression">V = a<sup>3</sup></div><p>Ребро в кубе.</p></article>
+            </div>
+          </section>
+
+          <section class="formula-group" data-category="functions" data-group-title="Функции и тригонометрия">
+            <div class="group-heading"><span>05</span><h3>Функции и тригонометрия</h3><span class="group-count">08 формул</span></div>
+            <div class="formula-grid">
+              <article class="formula-item" data-search="линейная функция"><span class="formula-label">линейная функция</span><div class="formula-expression">y = kx + b</div><p>k задаёт наклон, b — пересечение с осью y.</p></article>
+              <article class="formula-item" data-search="теорема пифагора тригонометрия"><span class="formula-label">основное тождество</span><div class="formula-expression">sin<sup>2</sup>α + cos<sup>2</sup>α = 1</div><p>Работает для любого угла.</p></article>
+              <article class="formula-item" data-search="тангенс котангенс"><span class="formula-label">тангенс и котангенс</span><div class="formula-expression">tg α = sin α / cos α<br />ctg α = cos α / sin α</div><p>Связь трёх главных функций.</p></article>
+              <article class="formula-item" data-search="синус суммы"><span class="formula-label">синус суммы</span><div class="formula-expression">sin(a + b) = sin a cos b + cos a sin b</div><p>Раскрываем сумму через четыре произведения.</p></article>
+              <article class="formula-item" data-search="косинус суммы"><span class="formula-label">косинус суммы</span><div class="formula-expression">cos(a + b) = cos a cos b − sin a sin b</div><p>У косинуса в середине стоит минус.</p></article>
+              <article class="formula-item" data-search="двойной угол синус"><span class="formula-label">двойной угол</span><div class="formula-expression">sin 2a = 2 sin a cos a</div><p>Удобно, когда угол нужно удвоить.</p></article>
+              <article class="formula-item" data-search="производная степень"><span class="formula-label">производная степени</span><div class="formula-expression">(x<sup>n</sup>)′ = nx<sup>n−1</sup></div><p>Сносит показатель вниз и уменьшает его на 1.</p></article>
+              <article class="formula-item" data-search="путь скорость время"><span class="formula-label">путь, скорость, время</span><div class="formula-expression">s = vt &nbsp;·&nbsp; v = s/t &nbsp;·&nbsp; t = s/v</div><p>Три формы одной связки.</p></article>
+            </div>
+          </section>
+          <div class="no-results" data-no-results hidden>Ничего не нашлось. Попробуй другое слово.</div>
+        </div>
+        <div class="drawer-footer"><span>Ищи по названию или обозначению</span><span>Esc — закрыть</span></div>
+      </aside>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
