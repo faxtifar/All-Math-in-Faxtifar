@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Формула — Faxtifar</title>
+  <link rel="stylesheet" href="formula-page.css" />
+  <style>
+    .detail-card { margin-top: 24px; border: 1px solid #d5d5d5; }
+    .detail-formula { padding: 42px 24px; color: #303030; background: #ededed; font-family: Georgia, "Times New Roman", serif; font-size: clamp(28px, 5vw, 54px); font-style: italic; text-align: center; }
+    .detail-note { margin: 0; padding: 20px 24px; color: #555; background: #fff; font-size: 16px; line-height: 1.65; }
+    .detail-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 22px; background: #d5d5d5; }
+    .detail-step { min-height: 130px; padding: 18px; background: #fff; }
+    .detail-step:nth-child(even) { background: #ededed; }
+    .detail-step strong { display: block; margin-bottom: 10px; font-size: 14px; }
+    .detail-step span { color: #666; font-size: 13px; line-height: 1.5; }
+    @media (max-width: 620px) { .detail-steps { grid-template-columns: 1fr; } .detail-formula { padding: 30px 12px; } }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-top"><a class="brand" href="index.html">Faxtifar<small>mathematics / reference</small></a><a class="back-link" href="index.html">← Вернуться к формулам</a></header>
+    <section class="page-heading"><p class="page-kicker">Формула / подробный просмотр</p><h1 data-detail-name>Формула</h1><p class="lead">Здесь можно спокойно разобрать выбранное правило, понять обозначения и применить его к задаче.</p></section>
+    <div class="detail-card"><div class="detail-formula" data-detail-formula>Выбери формулу в библиотеке</div><p class="detail-note" data-detail-note>Открой библиотеку формул и нажми на любую строку, чтобы увидеть её подробное представление.</p></div>
+    <div class="section-bar"><span>Как работать с формулой</span><small>3 шага</small></div>
+    <div class="detail-steps"><div class="detail-step"><strong>01 / Найди данные</strong><span>Определи, какие числа или переменные уже есть в условии задачи.</span></div><div class="detail-step"><strong>02 / Подставь значения</strong><span>Аккуратно замени буквы числами, сохраняя скобки и знаки.</span></div><div class="detail-step"><strong>03 / Проверь ответ</strong><span>Раскрой скобки, посчитай и сравни результат с условием.</span></div></div>
+    <div class="section-bar"><span>Быстрая подсказка</span><small>Faxtifar</small></div><p class="formula-explanation">Если формула кажется сложной, сначала выпиши отдельно каждую часть выражения. Не пропускай промежуточные действия: так легче заметить ошибку в знаке или степени.</p>
+    <p class="footer-note">Faxtifar / Подробная страница выбранной формулы</p>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+    const formula = params.get("formula");
+    const note = params.get("note");
+    if (name) {
+      document.title = `${name} — Faxtifar`;
+      document.querySelector("[data-detail-name]").textContent = name;
+    }
+    if (formula) document.querySelector("[data-detail-formula]").innerHTML = formula;
+    if (note) document.querySelector("[data-detail-note]").textContent = note;
+  </script>
+</body>
+</html>

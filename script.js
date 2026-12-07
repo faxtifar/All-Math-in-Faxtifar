@@ -78,15 +78,28 @@
     trigger.addEventListener("click", () => openDrawer(trigger.dataset.focus));
   });
 
+  const openFormulaDetails = (item) => {
+    const label = item.querySelector(".formula-label")?.textContent?.trim() || "Формула";
+    const expression = item.querySelector(".formula-expression")?.innerHTML?.trim() || "";
+    const note = item.querySelector("p")?.textContent?.trim() || "Подробное объяснение этой формулы.";
+    const params = new URLSearchParams({
+      name: label,
+      formula: expression,
+      note,
+      search: item.dataset.search || "формула",
+    });
+    window.location.href = `formula-detail.html?${params.toString()}`;
+  };
+
   formulaItems.forEach((item) => {
-    item.setAttribute("role", "button");
+    if (item.classList.contains("formula-page-link")) return;
+    item.setAttribute("role", "link");
     item.setAttribute("tabindex", "0");
-    const toggleItem = () => item.classList.toggle("is-open");
-    item.addEventListener("click", toggleItem);
+    item.addEventListener("click", () => openFormulaDetails(item));
     item.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        toggleItem();
+        openFormulaDetails(item);
       }
     });
   });
