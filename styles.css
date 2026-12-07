@@ -181,6 +181,8 @@ blockquote { grid-column: 4 / span 7; margin: 0; font-size: clamp(27px, 4vw, 53p
 .formula-group { padding: 13px 0 0; }
 .formula-group[hidden] { display: none; }
 .group-heading { display: grid; grid-template-columns: 34px 1fr auto; gap: 9px; align-items: center; min-height: 32px; margin: 0; padding: 0 10px; color: #fff; background: #3b3b3b; }
+.group-heading-link { color: #fff; text-decoration: none; transition: background 140ms ease; }
+.group-heading-link:hover { background: #222; }
 .group-heading > span:first-child { color: #e2e2e2; font-family: Georgia, "Times New Roman", serif; font-size: 12px; }
 .group-heading h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 14px; font-weight: 700; letter-spacing: 0; }
 .group-count { color: #d7d7d7; font-family: Georgia, "Times New Roman", serif; font-size: 11px; text-transform: none; letter-spacing: 0; white-space: nowrap; }
@@ -191,6 +193,7 @@ blockquote { grid-column: 4 / span 7; margin: 0; font-size: clamp(27px, 4vw, 53p
 .formula-item[hidden] { display: none; }
 .formula-label { color: #4e4e4e; font-family: Georgia, "Times New Roman", serif; font-size: 14px; font-weight: 700; text-transform: none; letter-spacing: 0; }
 .formula-expression { margin: 0; color: #424242; font-family: Georgia, "Times New Roman", serif; font-size: 14px; font-style: italic; font-weight: 600; letter-spacing: 0; line-height: 1.2; text-align: right; }
+.formula-expression b { color: #777; font-family: Arial, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; }
 .formula-expression sup, .formula-expression sub { font-family: Georgia, "Times New Roman", serif; font-size: 0.65em; line-height: 0; }
 .formula-item p { grid-column: 1 / -1; display: none; margin: -2px 0 1px; padding: 8px 0 2px; color: #666; border-top: 1px dotted #b6b6b6; font-family: Georgia, "Times New Roman", serif; font-size: 12px; line-height: 1.45; }
 .formula-item.is-open p { display: block; }
