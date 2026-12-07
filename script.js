@@ -78,6 +78,19 @@
     trigger.addEventListener("click", () => openDrawer(trigger.dataset.focus));
   });
 
+  formulaItems.forEach((item) => {
+    item.setAttribute("role", "button");
+    item.setAttribute("tabindex", "0");
+    const toggleItem = () => item.classList.toggle("is-open");
+    item.addEventListener("click", toggleItem);
+    item.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleItem();
+      }
+    });
+  });
+
   document.querySelectorAll("[data-close-formulas]").forEach((trigger) => {
     trigger.addEventListener("click", closeDrawer);
   });
