@@ -1,0 +1,37 @@
+.trainer-shell { width: min(900px, 100%); }
+.trainer-meta { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-top: 22px; padding: 12px 14px; color: #555; border: 1px solid #d5d5d5; background: #f3f3f3; font-size: 13px; }
+.progress-track { flex: 1; height: 8px; background: #d6d6d6; }
+.progress-bar { width: 10%; height: 100%; background: #3b3b3b; transition: width 220ms ease; }
+.trainer-card { margin-top: 14px; border: 1px solid #cfcfcf; background: #fff; }
+.question-head { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; padding: 14px 16px; color: #fff; background: #3b3b3b; }
+.question-head strong { font-size: 16px; }
+.question-head span { color: #ddd; font-size: 12px; }
+.question-body { padding: 26px 20px 20px; }
+.question-prompt { margin: 0 0 18px; color: #555; font-size: 16px; }
+.question-expression { min-height: 110px; display: block; padding: 31px 12px; color: #303030; background: #ededed; font-size: clamp(28px, 5vw, 48px); font-style: italic; line-height: 1.2; text-align: center; }
+.answers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 20px; }
+.answer-button { min-height: 62px; padding: 11px 14px; color: #424242; border: 1px solid #cfcfcf; background: #fff; font-family: Georgia, "Times New Roman", serif; font-size: 17px; font-style: italic; text-align: left; cursor: pointer; transition: background 140ms ease, border-color 140ms ease, color 140ms ease; }
+.answer-button:hover:not(:disabled) { border-color: #555; background: #ededed; }
+.answer-button:disabled { cursor: default; }
+.answer-button.is-correct { color: #214f29; border-color: #67936f; background: #dcebdd; }
+.answer-button.is-wrong { color: #7b2929; border-color: #b57474; background: #f1dddd; }
+.feedback { display: none; margin-top: 16px; padding: 14px; color: #555; border-top: 1px dotted #aaa; font-size: 14px; line-height: 1.55; }
+.feedback.is-visible { display: block; }
+.feedback strong { color: #333; }
+.trainer-actions { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin-top: 18px; }
+.trainer-button { min-height: 42px; padding: 0 15px; color: #fff; border: 0; background: #3b3b3b; font-family: Georgia, "Times New Roman", serif; font-size: 14px; cursor: pointer; }
+.trainer-button:hover { background: #222; }
+.trainer-button[hidden] { display: none; }
+.restart-button { color: #fff; background: #2852c5; }
+.restart-button:hover { background: #1f3d96; }
+.result-card { display: none; margin-top: 14px; padding: 32px 20px; border: 1px solid #cfcfcf; background: #ededed; text-align: center; }
+.result-card.is-visible { display: block; }
+.result-card h2 { margin: 0 0 12px; font-size: 32px; }
+.result-score { margin: 8px 0 20px; font-size: 44px; font-weight: 700; }
+.trainer-tip { margin-top: 22px; }
+@media (max-width: 620px) {
+  .trainer-meta { flex-wrap: wrap; }
+  .progress-track { order: 3; flex-basis: 100%; }
+  .answers { grid-template-columns: 1fr; }
+  .question-head { align-items: flex-start; flex-direction: column; gap: 4px; }
+}

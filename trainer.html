@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Интерактивный тренажёр формул сокращённого умножения Faxtifar." />
+  <title>Тренажёр формул — Faxtifar</title>
+  <link rel="stylesheet" href="formula-page.css" />
+  <link rel="stylesheet" href="trainer.css" />
+</head>
+<body>
+  <div class="page-wrap trainer-shell">
+    <header class="page-top">
+      <a class="brand" href="index.html">Faxtifar<small>mathematics / practice</small></a>
+      <a class="back-link" href="index.html">← На главную</a>
+    </header>
+
+    <section class="page-heading">
+      <p class="page-kicker">Практика / интерактив</p>
+      <h1>Тренажёр формул</h1>
+      <p class="lead">Проверь, насколько хорошо ты узнаёшь формулы сокращённого умножения. Выбирай правильный вариант — после ответа появится короткое объяснение.</p>
+    </section>
+
+    <div class="trainer-meta">
+      <span>Вопрос <strong data-question-number>1</strong> из 10</span>
+      <div class="progress-track" aria-label="Прогресс тренажёра"><div class="progress-bar" data-progress-bar></div></div>
+      <span>Счёт: <strong data-score>0</strong></span>
+    </div>
+
+    <main class="trainer-card" data-quiz-card>
+      <div class="question-head"><strong data-question-title>Задание</strong><span>формулы сокращённого умножения</span></div>
+      <div class="question-body">
+        <p class="question-prompt" data-question-prompt></p>
+        <div class="question-expression" data-question-expression></div>
+        <div class="answers" data-answers></div>
+        <div class="feedback" data-feedback aria-live="polite"></div>
+        <div class="trainer-actions"><span class="page-kicker" data-status>Выбери один ответ</span><button class="trainer-button" type="button" data-next hidden>Следующий вопрос →</button></div>
+      </div>
+    </main>
+
+    <section class="result-card" data-result-card>
+      <h2>Тренировка завершена</h2>
+      <div class="result-score"><span data-final-score>0</span> / 10</div>
+      <p class="lead" data-result-message>Хорошее начало. Повтори формулы и попробуй ещё раз.</p>
+      <button class="trainer-button restart-button" type="button" data-restart>Пройти ещё раз</button>
+    </section>
+
+    <div class="section-bar trainer-tip"><span>Подсказка</span><small>как запоминать</small></div>
+    <p class="formula-explanation">Сначала определи форму выражения: квадрат суммы, квадрат разности, разность квадратов или куб. Потом проверь знаки и коэффициенты. Лучше решать по памяти, а не угадывать по внешнему виду.</p>
+    <p class="footer-note">Faxtifar / Интерактивный тренажёр · 10 вопросов</p>
+  </div>
+  <script src="trainer.js"></script>
+</body>
+</html>
