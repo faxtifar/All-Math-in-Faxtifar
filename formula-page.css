@@ -34,6 +34,16 @@ td:not(:first-child), th:not(:first-child) { text-align: center; }
 .number-card strong { display: block; margin-bottom: 7px; font-size: 17px; }
 .number-card span { color: #444; font-size: 18px; font-style: italic; }
 .footer-note { margin-top: 28px; padding-top: 14px; color: #888; border-top: 5px solid #292929; font-size: 12px; }
+.geometry-figure { display: grid; grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr); gap: 22px; align-items: center; margin-top: 20px; padding: 18px; border: 1px solid #d5d5d5; background: #f4f4f4; }
+.geometry-figure svg { width: 100%; height: 210px; }
+.geometry-figure .figure-caption { color: #666; font-size: 14px; line-height: 1.6; }
+.geometry-figure .figure-caption strong { display: block; margin-bottom: 8px; color: #333; font-size: 17px; }
+.geometry-figure line, .geometry-figure path, .geometry-figure polygon, .geometry-figure rect, .geometry-figure circle, .geometry-figure ellipse { stroke: #3b3b3b; stroke-width: 2; }
+.geometry-figure .accent { stroke: #2852c5; fill: rgba(40,82,197,.12); }
+.geometry-figure .measure { stroke: #c65b3f; stroke-dasharray: 5 4; }
+.geometry-figure text { fill: #3b3b3b; stroke: none; font-family: Georgia, "Times New Roman", serif; font-size: 16px; }
+.example-box { margin-top: 20px; padding: 16px; border-left: 5px solid #2852c5; background: #ededed; color: #555; font-size: 15px; line-height: 1.6; }
+.example-box strong { color: #333; }
 @media (max-width: 620px) {
   .page-wrap { padding: 0 12px 35px; }
   .page-top { border-bottom-width: 5px; }
@@ -43,4 +53,5 @@ td:not(:first-child), th:not(:first-child) { text-align: center; }
   .number-grid { grid-template-columns: repeat(2, 1fr); }
   .number-card { padding: 14px 8px; }
   table { min-width: 560px; }
+  .geometry-figure { grid-template-columns: 1fr; }
 }
