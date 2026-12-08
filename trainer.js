@@ -83,6 +83,7 @@
   ];
 
   const questionNumber = document.querySelector("[data-question-number]");
+  const totalQuestions = document.querySelector("[data-total-questions]");
   const scoreElement = document.querySelector("[data-score]");
   const progressBar = document.querySelector("[data-progress-bar]");
   const quizCard = document.querySelector("[data-quiz-card]");
@@ -97,19 +98,43 @@
   const finalScore = document.querySelector("[data-final-score]");
   const resultMessage = document.querySelector("[data-result-message]");
   const restartButton = document.querySelector("[data-restart]");
+  const topicFilter = document.querySelector("[data-topic-filter]");
+  const topicStart = document.querySelector("[data-topic-start]");
+  const topicName = document.querySelector("[data-topic-name]");
+  const finalTotal = document.querySelector("[data-final-total]");
+
+  const topicLabels = {
+    all: "все темы",
+    squares: "квадраты и разность квадратов",
+    cubes: "кубы: сумма и разность",
+  };
 
   let order = [];
   let current = 0;
   let score = 0;
   let answered = false;
 
+  const questionTopic = (question) => {
+    const title = question.title.toLowerCase();
+    return title.includes("куб") ? "cubes" : "squares";
+  };
+
+  const getSelectedQuestions = () => {
+    const selectedTopic = topicFilter?.value || "all";
+    return selectedTopic === "all" ? questions : questions.filter((question) => questionTopic(question) === selectedTopic);
+  };
+
   const shuffle = (list) => [...list].sort(() => Math.random() - 0.5);
 
   const start = () => {
-    order = shuffle(questions).slice(0, 10);
+    const availableQuestions = getSelectedQuestions();
+    order = shuffle(availableQuestions).slice(0, 10);
     current = 0;
     score = 0;
     scoreElement.textContent = "0";
+    totalQuestions.textContent = String(order.length);
+    finalTotal.textContent = String(order.length);
+    topicName.textContent = topicLabels[topicFilter?.value || "all"];
     resultCard.classList.remove("is-visible");
     quizCard.hidden = false;
     renderQuestion();
@@ -119,6 +144,7 @@
     const question = order[current];
     answered = false;
     questionNumber.textContent = String(current + 1);
+    totalQuestions.textContent = String(order.length);
     progressBar.style.width = `${((current + 1) / order.length) * 100}%`;
     questionTitle.textContent = question.title;
     questionPrompt.textContent = question.prompt;
@@ -170,7 +196,8 @@
     quizCard.hidden = true;
     resultCard.classList.add("is-visible");
     finalScore.textContent = String(score);
-    resultMessage.textContent = score >= 9 ? "Отлично. Формулы сокращённого умножения уже хорошо знакомы." : score >= 6 ? "Хороший результат. Повтори ошибки и попробуй пройти ещё раз." : "Начало положено. Открой формулы, повтори правила и возвращайся к тренировке.";
+    const topic = topicLabels[topicFilter?.value || "all"];
+    resultMessage.textContent = score >= 9 ? `Отлично. Тема «${topic}» уже хорошо знакома.` : score >= 6 ? `Хороший результат по теме «${topic}». Повтори ошибки и попробуй ещё раз.` : `Начало положено. Повтори тему «${topic}» и возвращайся к тренировке.`;
   };
 
   nextButton.addEventListener("click", () => {
@@ -178,6 +205,15 @@
     if (current === order.length - 1) finish();
     else { current += 1; renderQuestion(); }
   });
+  topicStart.addEventListener("click", start);
+  topicFilter.addEventListener("change", () => {
+    try { localStorage.setItem("faxtifar-trainer-topic", topicFilter.value); } catch (_) {}
+    start();
+  });
   restartButton.addEventListener("click", start);
+  try {
+    const savedTopic = localStorage.getItem("faxtifar-trainer-topic");
+    if (savedTopic && topicLabels[savedTopic]) topicFilter.value = savedTopic;
+  } catch (_) {}
   start();
 })();

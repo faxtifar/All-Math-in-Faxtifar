@@ -21,14 +21,30 @@
       <p class="lead">Проверь, насколько хорошо ты узнаёшь формулы сокращённого умножения. Выбирай правильный вариант — после ответа появится короткое объяснение.</p>
     </section>
 
+    <section class="topic-picker" aria-labelledby="topic-picker-title">
+      <div>
+        <p class="page-kicker" id="topic-picker-title">Настройка тренировки</p>
+        <strong>Какие вопросы задавать?</strong>
+      </div>
+      <label class="topic-select-wrap">
+        <span class="sr-only">Выбери тему</span>
+        <select data-topic-filter>
+          <option value="all">Все темы</option>
+          <option value="squares">Квадраты и разность квадратов</option>
+          <option value="cubes">Кубы: сумма и разность</option>
+        </select>
+      </label>
+      <button class="trainer-button topic-start" type="button" data-topic-start>Начать эту тему →</button>
+    </section>
+
     <div class="trainer-meta">
-      <span>Вопрос <strong data-question-number>1</strong> из 10</span>
+      <span>Вопрос <strong data-question-number>1</strong> из <strong data-total-questions>10</strong></span>
       <div class="progress-track" aria-label="Прогресс тренажёра"><div class="progress-bar" data-progress-bar></div></div>
       <span>Счёт: <strong data-score>0</strong></span>
     </div>
 
     <main class="trainer-card" data-quiz-card>
-      <div class="question-head"><strong data-question-title>Задание</strong><span>формулы сокращённого умножения</span></div>
+      <div class="question-head"><strong data-question-title>Задание</strong><span data-topic-name>все темы</span></div>
       <div class="question-body">
         <p class="question-prompt" data-question-prompt></p>
         <div class="question-expression" data-question-expression></div>
@@ -40,7 +56,7 @@
 
     <section class="result-card" data-result-card>
       <h2>Тренировка завершена</h2>
-      <div class="result-score"><span data-final-score>0</span> / 10</div>
+      <div class="result-score"><span data-final-score>0</span> / <span data-final-total>10</span></div>
       <p class="lead" data-result-message>Хорошее начало. Повтори формулы и попробуй ещё раз.</p>
       <button class="trainer-button restart-button" type="button" data-restart>Пройти ещё раз</button>
     </section>
